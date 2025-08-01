@@ -25,6 +25,7 @@ let token = null; // Replace with token to avoid re-authorizing
             
             console.log(`Daily readings over a month for ${resource.name}:`);
             console.log(readings.data.map(data => `${data.date.toLocaleString()} - ${data.value} ${readings.units}`).join('\n'));
+            console.log(`Average: ${(readings.data.reduce((sum, data) => sum + data.value, 0) / readings.data.length).toFixed(2)} ${readings.units}`);
         }
     }
 })();
